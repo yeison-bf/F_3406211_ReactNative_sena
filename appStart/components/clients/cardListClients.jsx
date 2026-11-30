@@ -3,7 +3,7 @@ import { Image, StyleSheet, Text, View } from "react-native";
 export default function CardListClients({item}) {
   const photoDefault = 'https://static.vecteezy.com/system/resources/previews/024/983/914/non_2x/simple-user-default-icon-free-png.png';
     return (
-        <View style={styles.cardClients}>
+        <View style={[styles.cardClients, item.status ? styles.statusTrue : styles.statusFalse]}>
             <View>
                 <Image style={styles.photoClient} source={{ uri: item.avatar ? item.avatar : photoDefault }} />
             </View>
@@ -22,19 +22,24 @@ const styles = StyleSheet.create({
 
     cardClients: {
         flexDirection: 'row',
-        border: '1px solid gray',
         borderRadius: '12px',
         padding: '7px',
         alignItems: 'center',
-        marginTop: '8px'
+        marginTop: '8px',
+        borderBottomWidth: 4,
+        borderBottomColor: 'green'
     },
 
     photoClient: {
         width: '100px',
         height: '100px',
-
     },
 
-    infoClient: {
+
+    statusTrue:{
+        borderBottomColor: 'green'
+    }, 
+    statusFalse:{
+        borderBlockColor: 'red'
     }
 })

@@ -15,7 +15,7 @@ export default function BotonFlotante({label, posicion, openModal}) {
 const styles = StyleSheet.create({
     boton: {
         width: '60px',
-        backgroundColor: 'black',
+        backgroundColor: '#070F42',
         height: '60px',
         borderRadius: '50%',
         alignItems: 'center',
